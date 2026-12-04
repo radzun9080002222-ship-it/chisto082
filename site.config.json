@@ -1,0 +1,26 @@
+{
+  "city": "Керчь",
+  "cityForms": {
+    "name": "Керчь",
+    "prepositional": "Керчи",
+    "genitive": "Керчи"
+  },
+  "region": "Крым",
+  "domain": "chisto082.ru",
+  "pricingGroup": "ordinary",
+  "rates": [
+    150,
+    230,
+    370,
+    450,
+    280,
+    410,
+    500
+  ],
+  "minimumVisit": 6000,
+  "metrikaId": 114886657,
+  "webmasterVerification": "7e698e8afbce067a",
+  "heroPath": "images/hero-chisto082.webp",
+  "ogPath": "images/og-chisto082.jpg",
+  "heroLandmark": "Большую Митридатскую лестницу"
+}
