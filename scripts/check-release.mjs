@@ -18,7 +18,8 @@ if(theme==='standard-v1'){
  }
 }else{
  assert.ok(html.includes('snow-layout') && html.includes('data-winter-closing'), 'Winter layout missing');
- assert.equal((html.match(/data-monthly-cleaning-badge/g) ?? []).length, 1, 'Expected one live monthly badge');
+ assert.equal((html.match(/data-monthly-cleaning-badge/g) ?? []).length, 1, 'Expected one live area badge');
+ assert.ok(html.includes('убрано за последние 30 дней'));
  assert.ok(!/к новому году|Ставропол|winter-lights-right/i.test(html), 'Stale seasonal or city copy');
  for (const asset of ['kerch-560','kerch-840','kerch-1120','bough','frost','snow']) {
   const url='/images/winter-'+asset+'.webp';

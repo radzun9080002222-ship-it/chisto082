@@ -207,3 +207,14 @@
   .snow-story .snow-contacts { gap: 4px; }
   .snow-picture [data-monthly-cleaning-badge] { padding-right: 35px; }
 }
+
+/* The period is the same on mobile and desktop. Keep the digits clear of the frost. */
+.snow-picture [data-monthly-cleaning-badge] > :first-child { letter-spacing: .12em; }
+.snow-picture [data-monthly-cleaning-badge]::after { width: 41%; pointer-events: none; }
+.snow-picture::after { pointer-events: none; }
+.snow-city { white-space: nowrap; }
+@media (max-width: 899px) {
+  .snow-picture [data-monthly-cleaning-badge] > :first-child { letter-spacing: .082em; font-size: clamp(9px, 2.45vw, 11px); }
+  .snow-city.snow-city-medium { font-size: .53em; }
+  .snow-city.snow-city-long { font-size: .46em; }
+}
