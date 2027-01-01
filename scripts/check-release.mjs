@@ -6,15 +6,24 @@ const title=html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
 assert(title.includes('Вершина') && title.includes('Чисто') && title.includes(c.cityForms.prepositional),'City and both brand names required in title');
 assert(html.includes(c.cityForms.prepositional)&&html.includes('https://'+c.domain+'/'));
 const {theme}=JSON.parse(readFileSync('site-theme.json','utf8'));
-assert.ok(['standard-v1','newyear-v2'].includes(theme),'Unknown site theme');
+assert.ok(['standard-v1','newyear-v2','winter-v3'].includes(theme),'Unknown site theme');
 assert.deepEqual([...html.matchAll(/data-site-theme="([^"]+)"/g)].map(([,value])=>value),[theme],'Expected one selected layout');
 if(theme==='standard-v1'){
  assert(html.includes('lg:grid-cols-[1.1fr_1fr]')&&html.includes('aspect-[4/5]'),'Reference layout missing');
-}else{
+}else if(theme==='newyear-v2'){
  assert.ok(html.includes('winter-spread')&&html.includes('winter-lights-right')&&html.includes('winter-photo'),'Seasonal layout missing');
  for(const width of [560,840,1120]){
   const image='/images/newyear-living-room-'+width+'.webp';
   assert.ok(html.includes(image)&&existsSync('dist'+image),'Missing '+image);
+ }
+}else{
+ assert.ok(html.includes('snow-layout') && html.includes('data-winter-closing'), 'Winter layout missing');
+ assert.equal((html.match(/data-monthly-cleaning-badge/g) ?? []).length, 1, 'Expected one live monthly badge');
+ assert.ok(!/к новому году|Ставропол|winter-lights-right/i.test(html), 'Stale seasonal or city copy');
+ for (const asset of ['kerch-560','kerch-840','kerch-1120','bough','frost','snow']) {
+  const url='/images/winter-'+asset+'.webp';
+  assert.ok(existsSync('dist'+url),'Missing '+url);
+  if(asset.startsWith('kerch-')) assert.ok(html.includes(url), 'Missing srcset member '+url);
  }
 }
 assert.ok(!existsSync('dist/site-theme.json'),'Theme selector is build-only');
